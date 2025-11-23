@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Carnatic Bingo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <!-- Settings Icon (Top Right) -->
+            <div id="settings-icon" class="corner-ui top-right">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z">
+                    </path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+
+            <!-- Top Center: Debug Info -->
+            <div id="debug-info" class="corner-ui top-center">Pitch: -- Hz</div>
+
+            <!-- Center: Start Screen (Hidden) -->
+            <div id="start-screen" class="center-ui hidden" style="display: none;">
+                <h1>Bingo Swaram</h1>
+                <button id="btn-start">Start Game</button>
+                <p class="instruction">Sing to Fly!</p>
+            </div>
+
+            <!-- Center: Calibration Screen (Hidden) -->
+            <div id="calibration-screen" class="center-ui hidden" style="display: none;">
+                <h1>Calibration</h1>
+                <p id="calibration-instruction">Sing "Sa"</p>
+                <div id="calibration-progress-bar">
+                    <div id="calibration-fill"></div>
+                </div>
+            </div>
+
+            <!-- Center: Game Over Screen -->
+            <div id="game-over-screen" class="center-ui hidden">
+                <h1>Game Over</h1>
+                <p style="display: none;">Score: <span id="final-score">0</span></p>
+                <button id="btn-restart">Play Again</button>
+            </div>
+
+            <!-- Score Display (Hidden) -->
+            <div id="score-container" style="display: none;">
+                Score: <span id="score">0</span> | Mistakes: <span id="mistakes">0</span>
+            </div>
+
+            <!-- Settings Modal -->
+            <div id="settings-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Settings</h2>
+                        <button id="close-settings" class="close-btn">&times;</button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="settings-section">
+                            <h3>Game Mode</h3>
+                            <div class="button-group">
+                                <button class="mode-btn active" data-mode="SA_PA_SA">Sa-Pa-Sa</button>
+                                <button class="mode-btn" data-mode="MAYAMALAVAGOWLA">Mayamalavagowla</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Pitch (Sa)</h3>
+                            <div class="button-grid">
+                                <button class="pitch-btn" data-pitch="A#">A#</button>
+                                <button class="pitch-btn" data-pitch="B">B</button>
+                                <button class="pitch-btn" data-pitch="C">C</button>
+                                <button class="pitch-btn" data-pitch="C#">C#</button>
+                                <button class="pitch-btn" data-pitch="D">D</button>
+                                <button class="pitch-btn" data-pitch="D#">D#</button>
+                                <button class="pitch-btn" data-pitch="E">E</button>
+                                <button class="pitch-btn" data-pitch="F">F</button>
+                                <button class="pitch-btn" data-pitch="F#">F#</button>
+                                <button class="pitch-btn" data-pitch="G">G</button>
+                                <button class="pitch-btn active" data-pitch="G#">G#</button>
+                                <button class="pitch-btn" data-pitch="A">A</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="js/game.js"></script>
+</body>
+
+</html>

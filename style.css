@@ -1,0 +1,348 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+canvas {
+    background: linear-gradient(#4ec0ca, #fff);
+    display: block;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.corner-ui {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 8px;
+    pointer-events: auto;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.top-left {
+    top: 10px;
+    left: 10px;
+}
+
+.top-right {
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.bottom-left {
+    bottom: 10px;
+    left: 10px;
+}
+
+.top-center {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.center-ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    pointer-events: auto;
+    min-width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#score-container {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+    text-shadow: 2px 2px 0 #000;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+#calibration-progress-bar {
+    width: 200px;
+    height: 20px;
+    background: #ccc;
+    margin: 15px auto;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#calibration-fill {
+    width: 0%;
+    height: 100%;
+    background: #4CAF50;
+    transition: width 0.1s linear;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    background: #E87E04;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+    background: #d67103;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+select {
+    padding: 5px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #333;
+    font-size: 28px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 36px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    line-height: 1;
+    margin: 0;
+}
+
+.close-btn:hover {
+    color: #000;
+    background: none;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.settings-section h3 {
+    margin: 0 0 15px 0;
+    color: #555;
+    font-size: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 12px;
+}
+
+.mode-btn,
+.pitch-btn {
+    padding: 15px 25px;
+    border: 2px solid #ddd;
+    background: white;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #333;
+    margin: 0;
+}
+
+.mode-btn:hover,
+.pitch-btn:hover {
+    border-color: #E87E04;
+    background: #FFF5E6;
+    transform: translateY(-2px);
+}
+
+.mode-btn.active,
+.pitch-btn.active {
+    background: #E87E04;
+    border-color: #E87E04;
+    color: white;
+}
+
+.pitch-btn {
+    padding: 12px 20px;
+    font-size: 18px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+    /* Larger touch targets for mobile */
+    .corner-ui {
+        padding: 15px;
+        font-size: 18px;
+    }
+
+    .top-right {
+        /* Settings icon - make it bigger and easier to tap */
+        padding: 12px;
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .top-right svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Modal adjustments for mobile */
+    .modal-content {
+        width: 95%;
+        max-width: none;
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .modal-header h2 {
+        font-size: 24px;
+    }
+
+    .close-btn {
+        font-size: 32px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Larger, more tappable buttons */
+    .mode-btn {
+        padding: 18px 30px;
+        font-size: 18px;
+        min-height: 50px;
+    }
+
+    .pitch-btn {
+        padding: 16px 24px;
+        font-size: 20px;
+        min-height: 50px;
+    }
+
+    .button-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 10px;
+    }
+
+    /* Larger fonts for readability */
+    .top-center {
+        font-size: 18px;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Extra small screens (phones in portrait) */
+    .modal-content {
+        padding: 15px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .settings-section h3 {
+        font-size: 18px;
+    }
+
+    .button-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .pitch-btn {
+        padding: 14px 18px;
+        font-size: 18px;
+    }
+}
